@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="com.example.realestate.HelloController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <Label text="Внесення нових даних у файл БД" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+    <GridPane hgap="10" vgap="5">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints minWidth="150" hgrow="ALWAYS"/>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints minWidth="150" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Адреса:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtAddress" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Кількість кімнат:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtRooms" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label text="Житлова площа (кв.м):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtLivingArea" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Загальна площа (кв.м):" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtTotalArea" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Поверх:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtFloor" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Ціна ($):" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtPrice" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label text="Телефон власника:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtOwnerPhone" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Button text="Зберегти оголошення" onAction="#onAddClick" GridPane.columnIndex="3" GridPane.rowIndex="3" maxWidth="Infinity" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Пошук та фільтрація даних" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <VBox spacing="2">
+            <Label text="Кімнат для пошуку:" style="-fx-font-size: 11;"/>
+            <TextField fx:id="txtSearchRooms" prefWidth="110" promptText="К-сть кімнат"/>
+        </VBox>
+
+        <Separator orientation="VERTICAL"/>
+
+        <VBox spacing="5" style="-fx-border-color: #cccccc; -fx-padding: 8; -fx-border-radius: 5;">
+            <Label text="1. Діапазон цін ($):" style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+            <HBox spacing="5">
+                <TextField fx:id="txtMinPrice" promptText="Мін. ціна" prefWidth="80"/>
+                <TextField fx:id="txtMaxPrice" promptText="Макс. ціна" prefWidth="80"/>
+                <Button text="Шукати за ціною" onAction="#onSearchPriceClick"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="5" style="-fx-border-color: #cccccc; -fx-padding: 8; -fx-border-radius: 5;">
+            <Label text="2. Орієнтовна площа:" style="-fx-font-weight: bold; -fx-font-size: 11;"/>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <TextField fx:id="txtMinArea" promptText="Мін. площа" prefWidth="80"/>
+                <CheckBox fx:id="chkIsTotalArea" text="Загальна" selected="true"/>
+                <Button text="Шукати за площею" onAction="#onSearchAreaClick"/>
+            </HBox>
+        </VBox>
+
+        <Button text="Скинути фільтри" onAction="#onResetClick" style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label text="Раніше збережені оголошення у файлі бази даних:" style="-fx-font-size: 12; -fx-text-fill: #555555;"/>
+    <TableView fx:id="tableRealEstate" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+            <TableColumn fx:id="colAddress" text="Адреса" prefWidth="160"/>
+            <TableColumn fx:id="colRooms" text="Кімнат" prefWidth="60"/>
+            <TableColumn fx:id="colLivingArea" text="Житлова пл." prefWidth="90"/>
+            <TableColumn fx:id="colTotalArea" text="Загальна пл." prefWidth="90"/>
+            <TableColumn fx:id="colFloor" text="Поверх" prefWidth="60"/>
+            <TableColumn fx:id="colPrice" text="Ціна ($)" prefWidth="90"/>
+            <TableColumn fx:id="colOwnerPhone" text="Телефон власника" prefWidth="130"/>
+        </columns>
+    </TableView>
+</VBox>
